@@ -46,13 +46,13 @@ Run every command below in **PowerShell** (open the Start menu, type `PowerShell
 
 ## How to use it
 
-Start a new Claude Code chat in the cloned folder and send this, changing the three folder paths to yours:
+Start a new Claude Code chat in the cloned folder and send this. **The folder paths are only examples**: your folders can be anywhere, so change them to yours.
 
 ```
 Read SKILL.md in this folder and follow it.
-The original photos are in: C:\Photos\originals
-The mockups to check are in: C:\Photos\mockups
-Don't change anything in those folders. Tell me what differs before fixing anything, and save any fix in C:\Photos\fixed
+The original photos are in: C:\Users\YOUR-NAME\Downloads\originals
+The mockups to check are in: C:\Users\YOUR-NAME\Downloads\mockups
+Don't change anything in those folders. Tell me what differs before fixing anything, and save any fix in C:\Users\YOUR-NAME\Downloads\fixed
 ```
 
 ## Sharing improvements
