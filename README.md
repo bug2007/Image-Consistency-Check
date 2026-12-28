@@ -13,7 +13,7 @@ A Claude Code skill that compares generated or edited images with real reference
 2. Clone this repo into your skills folder:
 
    ```powershell
-   git clone <repo-address> "$HOME\.claude\skills\image-consistency-check"
+   git clone https://github.com/bug2007/Image-Consistency-Check.git "$HOME\.claude\skills\image-consistency-check"
    ```
 
 3. Install `agy`, then open a new terminal:
