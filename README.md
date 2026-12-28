@@ -44,6 +44,17 @@ Run every command below in **PowerShell** (open the Start menu, type `PowerShell
 
    Sign in, answer yes to trusting **this folder**, and leave permissions on the default. Type `/exit` to close `agy`.
 
+## How to use it
+
+Start a new Claude Code chat in the cloned folder and send this, changing the three folder paths to yours:
+
+```
+Read SKILL.md in this folder and follow it.
+The original photos are in: C:\Photos\originals
+The mockups to check are in: C:\Photos\mockups
+Don't change anything in those folders. Tell me what differs before fixing anything, and save any fix in C:\Photos\fixed
+```
+
 ## Sharing improvements
 
 Pull the latest before changing anything. After your change, commit and push it. Pushing needs a GitHub account that the repo owner has added under **Settings → Collaborators**.
