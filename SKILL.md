@@ -71,4 +71,4 @@ Check that names are unchanged, only the intended files changed, and format and 
 
 ## Learning from corrections
 
-Read LESSONS.md before starting. When the person corrects you, add the lesson there: what went wrong, why, and what to do instead. Keep it general, with no client names, passwords or personal file paths. Offer to commit and push it so others get it, and let the person decide.
+Pull the latest version of this repo, then read LESSONS.md before starting. When the person corrects you, add the lesson there: what went wrong, why, and what to do instead. Keep it general, with no client names, passwords or personal file paths. Offer to commit and push it so others get it, and let the person decide.

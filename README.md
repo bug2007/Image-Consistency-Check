@@ -10,10 +10,10 @@ A Claude Code skill that compares generated or edited images with real reference
    pip install pillow
    ```
 
-2. Clone this repo into your skills folder:
+2. Clone this repo with GitHub Desktop: **File → Clone repository → URL**, paste `https://github.com/bug2007/Image-Consistency-Check.git`, and set **Local path** to this folder, so Claude Code finds the skill (use your own Windows user name):
 
-   ```powershell
-   git clone https://github.com/bug2007/Image-Consistency-Check.git "$HOME\.claude\skills\image-consistency-check"
+   ```
+   C:\Users\YOUR-NAME\.claude\skills\image-consistency-check
    ```
 
 3. Install `agy`, then open a new terminal:
@@ -30,6 +30,6 @@ A Claude Code skill that compares generated or edited images with real reference
 
 ## Sharing improvements
 
-Get the latest before working (`git pull`). Send lessons and fixes as a pull request, so someone reviews them before everyone receives them.
+Before changing anything, click **Fetch origin**, then **Pull origin**, in GitHub Desktop. After your change, commit it and click **Push origin**. Pushing needs a GitHub account that the repo owner has added under **Settings → Collaborators**.
 
 Never commit client images, passwords or keys.
