@@ -1,7 +1,7 @@
 """Edit one image with Antigravity CLI (agy) and collect the result."""
 import argparse, io, os, re, shutil, subprocess, sys, time, uuid
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageChops, ImageFilter, ImageOps
 
 HOME = Path.home()
 BRAIN = HOME / ".gemini" / "antigravity-cli" / "brain"
@@ -30,8 +30,28 @@ def generated(output, since):
     return max(new, key=lambda p: p.stat().st_mtime) if new else None
 
 
-def save_jpg(src, out, max_kb):
-    im = Image.open(src).convert("RGB")
+def merge(original, edited, threshold=24, max_changed=0.25):
+    """Paste only the changed area of a smaller generated image onto the full-size original.
+
+    Returns (image, share_changed). image is None when merging would be unsafe: a different shape,
+    or so much changed that the generator probably moved or redrew the whole picture.
+    """
+    if abs(original.width / original.height - edited.width / edited.height) > 0.01:
+        return None, 1.0
+    big = edited.resize(original.size, Image.LANCZOS)
+    soft = ImageFilter.GaussianBlur(3)  # ignore differences that come only from resampling
+    r, g, b = ImageChops.difference(original.filter(soft), big.filter(soft)).split()
+    diff = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    mask = diff.point(lambda v: 255 if v > threshold else 0).resize((512, 512), Image.BOX)
+    mask = mask.point(lambda v: 255 if v > 64 else 0)  # drop isolated specks
+    share = mask.histogram()[255] / (512 * 512)
+    if share > max_changed:
+        return None, share
+    mask = mask.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3))
+    return Image.composite(big, original, mask.resize(original.size, Image.BILINEAR)), share
+
+
+def save_jpg(im, out, max_kb):
     for quality in range(95, 45, -5):
         buf = io.BytesIO()
         im.save(buf, "JPEG", quality=quality)
@@ -52,6 +72,7 @@ def main():
     a.add_argument("--size", type=int, default=2048, help="expected width and height")
     a.add_argument("--max-kb", type=int, default=500)
     a.add_argument("--timeout", type=int, default=8, help="minutes to give agy (default 8)")
+    a.add_argument("--no-merge", action="store_true", help="keep agy's image as it is")
     a.add_argument("--dry-run", action="store_true", help="show the prompt without calling agy")
     args = a.parse_args()
 
@@ -100,10 +121,23 @@ def main():
     if timed_out:
         print("WARNING: agy ran out of time. The image may be unfinished, so check it carefully.")
 
-    size, bytes_ = save_jpg(result, args.out, args.max_kb)
+    image = Image.open(result).convert("RGB")
+    original = ImageOps.exif_transpose(Image.open(args.image)).convert("RGB")
+    if not args.no_merge and image.width < original.width:
+        merged, share = merge(original, image)
+        if merged is None:
+            print(f"WARNING: {share:.0%} of the picture differs, so it was not merged into the original.")
+        elif share == 0:
+            print("WARNING: no visible change was found. Check that the edit really happened.")
+            image = merged
+        else:
+            print(f"Merged the changed area ({share:.1%}) into the full-size original. "
+                  "Check the edges, and that nothing agy changed is missing.")
+            image = merged
+    size, bytes_ = save_jpg(image, args.out, args.max_kb)
     print(f"Saved {args.out} ({size[0]}x{size[1]}, {bytes_ / 1000:.0f} KB)")
     if size != (args.size, args.size):
-        print(f"WARNING: expected {args.size}x{args.size}. It was not enlarged.")
+        print(f"WARNING: expected {args.size}x{args.size}.")
     if bytes_ > args.max_kb * 1000:
         print(f"WARNING: still over {args.max_kb} KB.")
     print("Now open the image and check it; agy finishing does not mean the change is right.")

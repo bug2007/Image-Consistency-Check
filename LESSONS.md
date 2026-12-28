@@ -11,4 +11,4 @@ Add new entries at the end. No client names, passwords or personal file paths.
 - **Check that hardware could work.** A redrawn loop looked right but the chain was not threaded through it.
 - **Written counts and drawn diagrams can make the generator invent a tidy design.** A crop of the real photo works better.
 - **Generators often enlarge parts** (links twice too long, beads twice too big). Compare scale with the real photo.
-- **agy trial:** output was 1024 px when 2048 px was needed, and headless runs refuse shell commands.
+- **agy trial:** output was 1024 px when 2048 px was needed, and headless runs refuse shell commands. The script now pastes only the changed area onto the full-size original; that area is slightly softer, and large redraws are not merged.

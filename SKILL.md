@@ -46,7 +46,7 @@ Show differences as images: `python scripts/check_images.py compare --out sheet.
 python scripts/agy_edit.py --image wrong.jpg --ref real.jpg --instruction "..." --out fixed.jpg
 ```
 
-The script copies the files into a work folder, runs `agy` there without switching off permission prompts, collects the new image and reports its size. It never overwrites an existing output. One-time setup is in README.md.
+The script copies the files into a work folder, runs `agy` there without switching off permission prompts, collects the new image and reports its size. agy returns smaller images than the original, so the script pastes only the changed area onto the full-size original; inspect that area and its edges, and use --no-merge to see agy's own output. It never overwrites an existing output. One-time setup is in README.md.
 
 Image files are sent to Google, so use only photos the person is allowed to share.
 
