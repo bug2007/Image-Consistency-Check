@@ -46,9 +46,13 @@ Show differences as images: `python scripts/check_images.py compare --out sheet.
 python scripts/agy_edit.py --image wrong.jpg --ref real.jpg --instruction "..." --out fixed.jpg
 ```
 
-The script copies the files into a work folder, runs `agy` there without switching off permission prompts, collects the new image and reports its size. agy returns smaller images than the original, so the script pastes only the changed area onto the full-size original; inspect that area and its edges, and use --no-merge to see agy's own output. It never overwrites an existing output. One-time setup is in README.md.
+The script copies the files into a work folder, runs `agy` there without switching off permission prompts, collects the new image and reports its size. agy usually returns a smaller image than the original. Tell the person; do not enlarge it or paste parts of it onto the original unless they ask. It never overwrites an existing output. One-time setup is in README.md.
 
 Image files are sent to Google, so use only photos the person is allowed to share.
+
+agy only makes 1024 px images (its image tool has no size setting, so asking for more does not help). When a larger size is required, write the instructions and have the person run them in the Gemini app, then verify the results here.
+
+agy may change parts it was told to leave alone, so compare the whole image after every fix, not only the part you asked for.
 
 Writing instructions that work:
 
