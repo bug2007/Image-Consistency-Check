@@ -68,7 +68,7 @@ def main():
     a.add_argument("--ref", action="append", default=[], type=Path)
     a.add_argument("--instruction", required=True)
     a.add_argument("--out", required=True, type=Path)
-    a.add_argument("--work", type=Path, default=HOME / "agy-work")
+    a.add_argument("--work", type=Path, default=HOME / "Downloads" / "agy-work")
     a.add_argument("--size", type=int, default=2048, help="expected width and height")
     a.add_argument("--max-kb", type=int, default=500)
     a.add_argument("--timeout", type=int, default=8, help="minutes to give agy (default 8)")

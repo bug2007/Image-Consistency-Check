@@ -2,31 +2,47 @@
 
 A Claude Code skill that compares generated or edited images with real reference photos, fixes them with Antigravity CLI (`agy`), and verifies the result.
 
-## One-time setup (Windows, PowerShell)
+## One-time setup (Windows)
 
-1. Install Git, Python 3 and Pillow:
+Run every command below in **PowerShell** (open the Start menu, type `PowerShell`, press Enter). Any folder is fine unless a step says otherwise. You don't need to run it as administrator.
+
+1. Install Git:
 
    ```powershell
-   pip install pillow
+   winget install --id Git.Git -e
    ```
 
-2. Clone `https://github.com/bug2007/Image-Consistency-Check.git` with whichever Git tool you prefer, into this folder so Claude Code finds the skill (use your own Windows user name):
+2. Install Python 3:
 
-   ```
-   C:\Users\YOUR-NAME\.claude\skills\image-consistency-check
+   ```powershell
+   winget install --id Python.Python.3.13 -e
    ```
 
-3. Install `agy`, then open a new terminal:
+3. Close PowerShell, open it again, then install Pillow:
+
+   ```powershell
+   python -m pip install pillow
+   ```
+
+4. Clone the repo:
+
+   ```powershell
+   git clone https://github.com/bug2007/Image-Consistency-Check.git
+   ```
+
+5. Install `agy`:
 
    ```powershell
    irm https://antigravity.google/cli/install.ps1 | iex
    ```
 
-4. Make the work folder, start `agy` in it, sign in, answer yes to trusting **this folder**, and leave permissions on the default:
+6. Close PowerShell, open it again, then make the work folder and start `agy` in it:
 
    ```powershell
-   mkdir "$HOME\agy-work"; cd "$HOME\agy-work"; agy
+   mkdir "$HOME\Downloads\agy-work"; cd "$HOME\Downloads\agy-work"; agy
    ```
+
+   Sign in, answer yes to trusting **this folder**, and leave permissions on the default. Type `/exit` to close `agy`.
 
 ## Sharing improvements
 
