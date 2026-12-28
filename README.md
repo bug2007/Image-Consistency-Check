@@ -10,7 +10,7 @@ A Claude Code skill that compares generated or edited images with real reference
    pip install pillow
    ```
 
-2. Clone this repo with GitHub Desktop: **File → Clone repository → URL**, paste `https://github.com/bug2007/Image-Consistency-Check.git`, and set **Local path** to this folder, so Claude Code finds the skill (use your own Windows user name):
+2. Clone `https://github.com/bug2007/Image-Consistency-Check.git` with whichever Git tool you prefer, into this folder so Claude Code finds the skill (use your own Windows user name):
 
    ```
    C:\Users\YOUR-NAME\.claude\skills\image-consistency-check
@@ -30,6 +30,6 @@ A Claude Code skill that compares generated or edited images with real reference
 
 ## Sharing improvements
 
-Before changing anything, click **Fetch origin**, then **Pull origin**, in GitHub Desktop. After your change, commit it and click **Push origin**. Pushing needs a GitHub account that the repo owner has added under **Settings → Collaborators**.
+Pull the latest before changing anything. After your change, commit and push it. Pushing needs a GitHub account that the repo owner has added under **Settings → Collaborators**.
 
 Never commit client images, passwords or keys.
