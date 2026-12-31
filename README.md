@@ -33,7 +33,7 @@ Run every command below in **PowerShell** (open the Start menu, type `PowerShell
 4. Clone the repo:
 
    ```powershell
-   git clone https://github.com/bug2007/Image-Consistency-Check.git
+   git clone https://github.com/bug2007/Mockup-Canvas.git
    ```
 
 5. Install `agy`:
