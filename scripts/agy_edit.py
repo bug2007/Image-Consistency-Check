@@ -51,30 +51,48 @@ def main():
     a.add_argument("--size", type=int, default=2048, help="expected width and height")
     a.add_argument("--max-kb", type=int, default=500)
     a.add_argument("--timeout", type=int, default=8, help="minutes to give agy (default 8)")
+    a.add_argument("--new-scene", action="store_true",
+                   help="photograph the same item in a new setting; --instruction describes the setting")
+    a.add_argument("--prop", action="append", default=[], type=Path,
+                   help="with --new-scene: photo showing a prop to copy, such as the client's flower")
     a.add_argument("--dry-run", action="store_true", help="show the prompt without calling agy")
     args = a.parse_args()
 
-    for p in [args.image, *args.ref]:
+    for p in [args.image, *args.ref, *args.prop]:
         if not p.is_file():
             sys.exit(f"Missing file: {p}")
+    if 1 + len(args.ref) + len(args.prop) > 3:
+        sys.exit("agy's image tool takes at most 3 photos: --image plus two --ref or --prop.")
     if args.out.exists():
         sys.exit(f"Output already exists, not overwriting: {args.out}")
 
     job = uuid.uuid4().hex[:6]
     args.work.mkdir(parents=True, exist_ok=True)
     names = []
-    for p in [args.image, *args.ref]:
+    for p in [args.image, *args.ref, *args.prop]:
         name = f"{job}_{len(names)}_{p.name}"
         shutil.copy2(p, args.work / name)
         names.append(name)
 
-    refs = f" Reference images, to copy the real details from: {', '.join(names[1:])}." if names[1:] else ""
+    product, props = names[:len(args.ref) + 1], names[len(args.ref) + 1:]
+    refs = f" Reference images, to copy the real details from: {', '.join(product[1:])}." if product[1:] else ""
     prompt = (
         "Use only your image generation tool. Do not run any shell or terminal command, and do not copy, "
         f"move or verify files. Edit the image {names[0]} in this folder.{refs} Change: {args.instruction} "
         "Change nothing else: keep the background, lighting and framing. "
         "After generating, reply with the full path of the generated file and stop."
     )
+    if args.new_scene:
+        prompt = (
+            "Use only your image generation tool. Do not run any shell or terminal command, and do not copy, "
+            f"move or verify files. {names[0]} is a real photo of a product.{refs} "
+            f"{f'{chr(44).join(props)} show a prop, not the product: copy that exact flower, not the jewellery or skin in them. ' if props else ''}"
+            f"Create a new, realistic square product photograph of exactly that product. Scene: {args.instruction} "
+            "The product must be identical to the photos: same parts, the same number of each, same shapes, "
+            "sizes relative to each other, order, stones, colour and clasp. Add nothing to it and remove nothing. "
+            "It must look like an unretouched camera photograph, with natural shadows and slight imperfections, "
+            "not a 3D render. After generating, reply with the full path of the generated file and stop."
+        )
     if args.dry_run:
         print(prompt)
         return

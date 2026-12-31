@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup canvas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <b>Mockup canvas</b>
+  <button id="folders-btn" title="Point the app at photo folders on this computer">Choose folders</button>
+  <span class="zoom">
+    <button id="zoom-out" title="Zoom out">−</button>
+    <button id="zoom-level" title="Back to 100%">100%</button>
+    <button id="zoom-in" title="Zoom in">+</button>
+  </span>
+  <label title="Every product shown below"><input type="checkbox" id="select-all"> Select all</label>
+  <button id="generate" class="good" disabled>Generate selected</button>
+  <button id="copy-many" disabled title="One Gemini message for the ticked products">Copy prompts for selected</button>
+  <button id="style-btn" title="How the mockups should look">Style</button>
+  <select id="category" title="Work on one category at a time"><option value="">All categories</option></select>
+  <label><input type="checkbox" id="only-new"> Only with a mockup</label>
+  <input id="search" type="search" placeholder="Search product ID">
+  <span id="status" role="status"></span>
+  <button id="help-btn">How to use</button>
+</header>
+
+<section id="drops">
+  <div class="drop" data-set="original" role="button" tabindex="0" title="Click to choose photos, or drop them here">
+    <span class="plus" aria-hidden="true">+</span>
+    <span>Add <b>original photos</b><br>click or drop folders/files</span>
+  </div>
+  <div class="drop" data-set="mockup" role="button" tabindex="0" title="Click to choose photos, or drop them here">
+    <span class="plus" aria-hidden="true">+</span>
+    <span>Add <b>mockups</b><br>click or drop folders/files</span>
+  </div>
+  <div class="drop" data-set="extra" role="button" tabindex="0" title="Click to choose photos, or drop them here">
+    <span class="plus" aria-hidden="true">+</span>
+    <span>Add <b>extra photos</b> without product IDs<br>click or drop folders/files</span>
+  </div>
+</section>
+
+<section id="genbar" class="bar-note" hidden>
+  <span id="gen-text"></span>
+  <button id="gen-stop" class="bad">Cancel</button>
+</section>
+
+<section id="matchbar" hidden>
+  <span id="match-text"></span>
+  <button id="match-start" class="good">Find matching photos</button>
+  <button id="match-stop" class="bad">Stop</button>
+  <button id="confirm-sure">Confirm all sure matches</button>
+  <span id="extras"></span>
+</section>
+
+<main id="canvas"><div id="world"></div></main>
+
+<template id="guide">
+  <div class="guide">
+    <h2>Check product mockups before using them</h2>
+    <ol>
+      <li><b>Add your pictures.</b> Click a box at the top to pick photos, drop them on it, or click <b>Choose folders</b>.
+        <ul>
+          <li><b>Original photos:</b> real photos of the product</li>
+          <li><b>Mockups:</b> the pictures waiting for your approval</li>
+          <li><b>Extra photos:</b> unsorted photos, such as a whole photo shoot</li>
+        </ul></li>
+      <li><b>Sort extra photos.</b> Choose a category, then click <b>Find matching photos</b>. Claude suggests which product each shows, and you answer with ✓ or ✗. This uses your Claude plan.</li>
+      <li><b>Name files with the product ID</b>, such as <code>NEC-WOM-GLD18-004.jpg</code>. That is how pictures of one product end up in the same row.</li>
+      <li><b>Click a picture</b> to compare them side by side. Scroll to move, pinch or Ctrl+scroll to zoom.</li>
+      <li><b>Approve and save</b> or <b>Reject</b> the mockup. Approved copies go to your save folder. Your own files are never changed.</li>
+    </ol>
+    <p>To make mockups, tick products and click <b>Generate selected</b> (<b>Select all</b> ticks every product shown). <b>Copy prompts for selected</b> gives one Gemini message for up to 4 ticked products. <b>Copy prompt</b> gives you the request to use in the Gemini app instead. Claude describes each product, <b>agy</b> draws it and Claude lists differences it sees. It can miss things, so you decide. <b>Style</b> sets the look.</p>
+  </div>
+</template>
+
+<dialog id="help">
+  <div id="help-body"></div>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
+
+<dialog id="folders">
+  <form method="dialog">
+    <label>Original photos <input name="original" placeholder="C:\path\to\originals"></label>
+    <label>Mockups <input name="mockup" placeholder="C:\path\to\mockups"></label>
+    <label>Extra photo folders, one per line <textarea name="extra" rows="3"></textarea></label>
+    <label>Save approved images to <input name="output"></label>
+    <p class="error"></p>
+    <menu><button value="cancel" formnovalidate>Cancel</button><button value="save">Load</button></menu>
+  </form>
+</dialog>
+
+<dialog id="style">
+  <form method="dialog">
+    <label>Look and lighting <textarea name="look" rows="4"></textarea></label>
+    <label>Surfaces, one per line (used in turn) <textarea name="surfaces" rows="6"></textarea></label>
+    <label>Flower or prop photo (optional path) <input name="prop" placeholder="C:\path\to\flower.jpg"></label>
+    <p class="error"></p>
+    <menu><button value="cancel" formnovalidate>Cancel</button><button value="save">Save</button></menu>
+  </form>
+</dialog>
+
+<dialog id="prompt">
+  <form method="dialog">
+    <p><b id="prompt-title"></b>: drop these photos into a Gemini chat, paste the prompt and send.</p>
+    <ul id="prompt-files"></ul>
+    <textarea id="prompt-text" rows="12" readonly></textarea>
+    <p id="prompt-after"></p>
+    <menu><button type="button" id="prompt-photos">Open photos folder</button><button type="button" id="prompt-copy" class="good">Copy prompt</button><button>Close</button></menu>
+  </form>
+</dialog>
+
+<dialog id="viewer">
+  <div class="bar">
+    <b id="v-title"></b>
+    <span>Scroll or drag to move. Pinch or Ctrl+scroll to zoom.</span>
+    <button id="v-close">Close</button>
+  </div>
+  <div id="panes"></div>
+  <ul id="v-differences"></ul>
+  <div class="review">
+    <input id="v-comment" placeholder="What should change? (optional: Claude studies the pictures)">
+    <button id="v-reject" class="bad" title="Removes this mockup">Reject and remove</button>
+    <button id="v-approve" class="good">Approve and save</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
